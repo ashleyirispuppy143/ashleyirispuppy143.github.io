@@ -1,117 +1,433 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Janes's Time</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://p.poketube.fun/https://site-assets.fontawesome.com/releases/v6.1.1/css/all.css" rel="stylesheet">
+  <link href="https://codeberg.org/ashleyirispuppy.png" rel="icon">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=roboto:400,400i,500,700|roboto-mono:400,500" rel="stylesheet">
   <style>
-    :root {
-      --bg-gradient: linear-gradient(135deg, #ff9ec4 0%, #ffa8c5 50%, #ffd1dc 100%);
-      --card-bg: rgba(255,255,255,0.9);
-      --text: #333;
-      --accent: #ff69b4;
-      --shadow: rgba(0,0,0,0.15);
-      --radius: 16px;
+    @font-face {
+      font-family: "PokeTube Flex";
+      src: url("https://poketube.fun/static/robotoflex.ttf?v=29");
+      font-style: normal;
+      font-weight: 100 1000;
+      font-stretch: 1% 800%;
+      font-display: swap;
     }
 
-    * {
+    :root {
+      --md-sys-color-primary: #9e2a58;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-hover: #7b1c42;
+      --md-sys-color-primary-container: #ffbacc;
+      --md-sys-color-on-primary-container: #3d061b;
+      --md-sys-color-surface: #fff0f5;
+      --md-sys-color-surface-container-lowest: #fff9fb;
+      --md-sys-color-surface-container-low: #ffe4ed;
+      --md-sys-color-surface-container: #ffd6e4;
+      --md-sys-color-surface-container-high: #ffc8da;
+      --md-sys-color-surface-container-highest: #ffbacc;
+      --md-sys-color-on-surface: #2d111c;
+      --md-sys-color-on-surface-variant: #5e3445;
+      --md-sys-shape-medium: 12px;
+      --md-sys-shape-large: 16px;
+      --md-sys-shape-large-increased: 20px;
+      --md-sys-shape-extra-large: 28px;
+      --md-sys-motion-standard: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --md-sys-color-primary: #ffbacc;
+        --md-sys-color-on-primary: #3d061b;
+        --md-sys-color-primary-hover: #ffd1de;
+        --md-sys-color-primary-container: #ffbacc;
+        --md-sys-color-on-primary-container: #3d061b;
+        --md-sys-color-surface: #1b1015;
+        --md-sys-color-surface-container-lowest: #160c10;
+        --md-sys-color-surface-container-low: #26171e;
+        --md-sys-color-surface-container: #321e27;
+        --md-sys-color-surface-container-high: #3e2631;
+        --md-sys-color-surface-container-highest: #4d2f3d;
+        --md-sys-color-on-surface: #fce8ef;
+        --md-sys-color-on-surface-variant: #dfbccc;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
+      margin: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 28px 20px;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      font-family: "PokeTube Flex", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: var(--bg-gradient);
-      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--md-sys-color-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      transition: color 180ms var(--md-sys-motion-standard), background-color 180ms var(--md-sys-motion-standard);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--md-sys-color-primary);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .time-shell {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      border-radius: var(--md-sys-shape-medium);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 700;
+      font-stretch: 112%;
+    }
+
+    .back-link i {
+      color: var(--md-sys-color-primary);
+    }
+
+    .back-link:hover {
+      background-color: #ffbacc;
+      color: #3d061b;
+    }
+
+    .back-link:hover i {
+      color: #3d061b;
+    }
+
+    .time-hero {
+      background-color: #ffbacc;
+      color: #2d111c;
+      border-radius: var(--md-sys-shape-extra-large);
+      padding: 34px 36px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .time-hero {
+        background-color: var(--md-sys-color-surface-container-highest);
+        color: var(--md-sys-color-on-surface);
+      }
     }
 
     .title {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
+      margin: 0;
+      font-size: clamp(2rem, 4.6vw, 2.75rem);
+      font-weight: 850;
+      font-stretch: 130%;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: inherit;
     }
 
     .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: inherit;
+    }
+
+    .clock-sheet {
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-extra-large);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .clock-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time-unit {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--md-sys-shape-large-increased);
+      padding: 26px 14px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .time-unit-seconds {
+      background-color: var(--md-sys-color-surface-container);
+    }
+
+    .time-num {
+      font-size: clamp(2.8rem, 9vw, 5.1rem);
+      font-weight: 850;
+      font-stretch: 120%;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .time-unit-seconds .time-num {
+      color: var(--md-sys-color-primary);
+    }
+
+    .time-label {
+      font-size: 0.84rem;
+      font-weight: 650;
+      font-stretch: 112%;
+      color: var(--md-sys-color-on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    .time-sep {
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--md-sys-color-primary);
+      padding-bottom: 22px;
+      user-select: none;
+    }
+
+    .date-card {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--md-sys-shape-large);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 16px;
+    }
+
+    .day-block {
+      padding: 8px 16px;
+      background-color: #ffbacc;
+      color: #3d061b;
+      border-radius: 10px;
       font-size: 1rem;
-      opacity: 0.7;
-      margin-bottom: 24px;
+      font-weight: 800;
+      font-stretch: 120%;
     }
 
-    .time {
-      font-size: 6rem; /* BIGGER TIME */
+    .date-text {
+      font-size: clamp(1.1rem, 2.5vw, 1.32rem);
       font-weight: 700;
-      letter-spacing: 0.05em;
-      margin-bottom: 16px;
+      font-stretch: 114%;
+      color: var(--md-sys-color-on-surface);
     }
 
-    .date {
-      font-size: 1.2rem;
-      opacity: 0.85;
-      margin-bottom: 10px;
+    .progress-card {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--md-sys-shape-large);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .timezone {
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--accent);
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 650;
+      font-stretch: 110%;
+      color: var(--md-sys-color-on-surface-variant);
     }
 
-    @media (max-width: 480px) {
-      .time {
-        font-size: 4rem;
+    .progress-percent {
+      color: var(--md-sys-color-primary);
+      font-variant-numeric: tabular-nums;
+      font-weight: 750;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--md-sys-color-primary);
+      border-radius: 6px;
+      transition: width 400ms var(--md-sys-motion-standard);
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 16px 14px;
+      }
+
+      .time-hero {
+        padding: 26px 20px;
+      }
+
+      .title {
+        font-stretch: 116%;
+      }
+
+      .clock-sheet {
+        padding: 20px 16px;
+        gap: 16px;
+      }
+
+      .clock-grid {
+        gap: 6px;
+      }
+
+      .time-unit {
+        padding: 18px 8px 14px 8px;
+        border-radius: var(--md-sys-shape-large);
+      }
+
+      .time-num {
+        font-size: clamp(2.1rem, 11vw, 3.2rem);
+      }
+
+      .time-label {
+        font-size: 0.74rem;
+      }
+
+      .time-sep {
+        font-size: clamp(1.6rem, 7vw, 2.4rem);
+        padding-bottom: 18px;
+      }
+
+      .date-card {
+        padding: 14px 16px;
       }
     }
   </style>
 </head>
 <body>
+  <div class="time-shell">
+    <nav class="top-bar" aria-label="Back navigation">
+      <a href="index.html" class="back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>Back to main page</span></a>
+    </nav>
 
-  <div class="title">Janes's Time</div>
-  <div class="subtitle">this is the time and date where i live :3</div>
+    <header class="time-hero">
+      <h1 class="title">Janes's Time</h1>
+      <p class="subtitle">this is the time and date where i live :3</p>
+    </header>
 
-  <div id="time" class="time">--:--:--</div>
-  <div id="date" class="date">Loading date...</div>
-  <div class="timezone">GMT+3</div>
+    <main class="clock-sheet">
+      <div class="clock-grid" aria-label="Current local time">
+        <div class="time-unit">
+          <span id="hours" class="time-num">--</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <span class="time-sep" aria-hidden="true">:</span>
+        <div class="time-unit">
+          <span id="minutes" class="time-num">--</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <span class="time-sep" aria-hidden="true">:</span>
+        <div class="time-unit time-unit-seconds">
+          <span id="seconds" class="time-num">--</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="date-card">
+        <span id="day-name" class="day-block">---</span>
+        <span id="date-text" class="date-text">Loading date...</span>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <span>Day progress</span>
+          <span id="day-percent" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="day-fill" class="progress-fill"></div>
+        </div>
+      </div>
+    </main>
+  </div>
 
   <script>
+// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-3.0
     function updateTime() {
-      const now = new Date();
-      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-      const offsetHours = 3;
-      const gmt3 = new Date(utc + offsetHours * 60 * 60 * 1000);
+      var now = new Date();
+      var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      var offsetHours = 3;
+      var local = new Date(utc + offsetHours * 60 * 60 * 1000);
 
-      const hours = String(gmt3.getHours()).padStart(2, "0");
-      const minutes = String(gmt3.getMinutes()).padStart(2, "0");
-      const seconds = String(gmt3.getSeconds()).padStart(2, "0");
+      var h = local.getHours();
+      var m = local.getMinutes();
+      var s = local.getSeconds();
 
-      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      const months = [
+      var hours = String(h).padStart(2, "0");
+      var minutes = String(m).padStart(2, "0");
+      var seconds = String(s).padStart(2, "0");
+
+      var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      var months = [
         "January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December"
       ];
 
-      const dayName = days[gmt3.getDay()];
-      const day = gmt3.getDate();
-      const monthName = months[gmt3.getMonth()];
-      const year = gmt3.getFullYear();
+      var dayName = days[local.getDay()];
+      var day = local.getDate();
+      var monthName = months[local.getMonth()];
+      var year = local.getFullYear();
 
-      document.getElementById("time").textContent = `${hours}:${minutes}:${seconds}`;
-      document.getElementById("date").textContent = `${dayName}, ${day} ${monthName} ${year}`;
+      var elapsedSeconds = h * 3600 + m * 60 + s;
+      var percent = Math.round((elapsedSeconds / 86400) * 100);
+
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+      document.getElementById("day-name").textContent = dayName;
+      document.getElementById("date-text").textContent = day + " " + monthName + " " + year;
+      document.getElementById("day-percent").textContent = percent + "%";
+      document.getElementById("day-fill").style.width = percent + "%";
     }
 
     updateTime();
     setInterval(updateTime, 1000);
+// @license-end
   </script>
-
 </body>
 </html>
