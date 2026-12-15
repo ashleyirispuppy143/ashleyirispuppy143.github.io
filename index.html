@@ -5,552 +5,1278 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jane Iris Wellsprings personal website!</title>
   <link href="https://p.poketube.fun/https://site-assets.fontawesome.com/releases/v6.1.1/css/all.css" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://codeberg/ashleyirispuppy.png" rel=icon>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://codeberg.org/ashleyirispuppy.png" rel="icon">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=roboto:400,400i,500,700|roboto-mono:400,500" rel="stylesheet">
   <style>
+    @font-face {
+      font-family: "PokeTube Flex";
+      src: url("https://poketube.fun/static/robotoflex.ttf?v=29");
+      font-style: normal;
+      font-weight: 100 1000;
+      font-stretch: 1% 800%;
+      font-display: swap;
+    }
+
     :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --surface-variant: #f1f3f4;
-      --text-primary: #202124;
-      --text-secondary: #5f6368;
-      --c2: #5f6368;
-      --c3: #1a73e8;
-      --primary: #1a73e8;
-      --primary-hover: #1557b0;
-      --primary-subtle: #e8f0fe;
-      --border: #dadce0;
-      --warn-bg: #fce8e6;
-      --warn-border: #f28b82;
-      --warn-text: #a50e0e;
-      --lv-color: #d93025;
-      --ok-color: #1e8e3e;
-      --jk-color: #f9ab00;
-      --no-color: #5f6368;
+      --md-sys-color-primary: #9e2a58;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-hover: #7b1c42;
+      --md-sys-color-primary-container: #ffbacc;
+      --md-sys-color-on-primary-container: #3d061b;
+      --md-sys-color-secondary: #7c495c;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #ffd4e2;
+      --md-sys-color-on-secondary-container: #36101f;
+      --md-sys-color-error: #b3192c;
+      --md-sys-color-on-error: #ffffff;
+      --md-sys-color-error-container: #ffccd4;
+      --md-sys-color-on-error-container: #4a040f;
+      --md-sys-color-surface: #fff0f5;
+      --md-sys-color-surface-container-lowest: #fff9fb;
+      --md-sys-color-surface-container-low: #ffe4ed;
+      --md-sys-color-surface-container: #ffd6e4;
+      --md-sys-color-surface-container-high: #ffc8da;
+      --md-sys-color-surface-container-highest: #ffbacc;
+      --md-sys-color-on-surface: #2d111c;
+      --md-sys-color-on-surface-variant: #5e3445;
+      --md-sys-color-outline: #9e6c7f;
+      --md-sys-color-inverse-surface: #3d1e2b;
+      --md-sys-color-inverse-on-surface: #fff0f5;
+      --pref-lv-bg: #ffdce8;
+      --pref-lv-hover: #ffbacc;
+      --pref-lv-text: #3d061b;
+      --pref-lv-icon-bg: #ad2d60;
+      --pref-lv-icon-fg: #ffffff;
+      --pref-ok-bg: #dff5e6;
+      --pref-ok-hover: #cbead5;
+      --pref-ok-text: #0f381e;
+      --pref-ok-icon-bg: #2a6b43;
+      --pref-ok-icon-fg: #ffffff;
+      --pref-jk-bg: #fceece;
+      --pref-jk-hover: #f8e0af;
+      --pref-jk-text: #3d2600;
+      --pref-jk-icon-bg: #8a5a00;
+      --pref-jk-icon-fg: #ffffff;
+      --pref-no-bg: #f0dfe5;
+      --pref-no-hover: #e6ced6;
+      --pref-no-text: #4c333d;
+      --pref-no-icon-bg: #7a5c68;
+      --pref-no-icon-fg: #ffffff;
+      --md-sys-shape-small: 8px;
+      --md-sys-shape-medium: 12px;
+      --md-sys-shape-large: 16px;
+      --md-sys-shape-large-increased: 20px;
+      --md-sys-shape-extra-large: 28px;
+      --md-sys-motion-standard: cubic-bezier(0.2, 0, 0, 1);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #121212;
-        --surface: #1e1e1e;
-        --surface-variant: #28292c;
-        --text-primary: #e8eaed;
-        --text-secondary: #9aa0a6;
-        --c2: #9aa0a6;
-        --c3: #8ab4f8;
-        --primary: #8ab4f8;
-        --primary-hover: #aecbfa;
-        --primary-subtle: #1f2b3e;
-        --border: #3c4043;
-        --warn-bg: #3c1f1e;
-        --warn-border: #c5221f;
-        --warn-text: #f28b82;
-        --lv-color: #f28b82;
-        --ok-color: #81c995;
-        --jk-color: #fdd663;
-        --no-color: #9aa0a6;
+        --md-sys-color-primary: #ffbacc;
+        --md-sys-color-on-primary: #3d061b;
+        --md-sys-color-primary-hover: #ffd1de;
+        --md-sys-color-primary-container: #ffbacc;
+        --md-sys-color-on-primary-container: #3d061b;
+        --md-sys-color-secondary: #ebb8c9;
+        --md-sys-color-on-secondary: #472030;
+        --md-sys-color-secondary-container: #5b2c3f;
+        --md-sys-color-on-secondary-container: #ffe0ea;
+        --md-sys-color-error: #ffb3bd;
+        --md-sys-color-on-error: #5c0011;
+        --md-sys-color-error-container: #731828;
+        --md-sys-color-on-error-container: #ffdadf;
+        --md-sys-color-surface: #1b1015;
+        --md-sys-color-surface-container-lowest: #160c10;
+        --md-sys-color-surface-container-low: #26171e;
+        --md-sys-color-surface-container: #321e27;
+        --md-sys-color-surface-container-high: #3e2631;
+        --md-sys-color-surface-container-highest: #4d2f3d;
+        --md-sys-color-on-surface: #fce8ef;
+        --md-sys-color-on-surface-variant: #dfbccc;
+        --md-sys-color-outline: #a67f8e;
+        --md-sys-color-inverse-surface: #fce8ef;
+        --md-sys-color-inverse-on-surface: #361d28;
+        --pref-lv-bg: #4d1f34;
+        --pref-lv-hover: #612842;
+        --pref-lv-text: #ffe3ec;
+        --pref-lv-icon-bg: #ffbacc;
+        --pref-lv-icon-fg: #3d061b;
+        --pref-ok-bg: #1c3828;
+        --pref-ok-hover: #254935;
+        --pref-ok-text: #d8f5e1;
+        --pref-ok-icon-bg: #99dcae;
+        --pref-ok-icon-fg: #0b331b;
+        --pref-jk-bg: #3d2e14;
+        --pref-jk-hover: #4d3b1b;
+        --pref-jk-text: #fdeac6;
+        --pref-jk-icon-bg: #f6ca78;
+        --pref-jk-icon-fg: #362100;
+        --pref-no-bg: #36272e;
+        --pref-no-hover: #43313a;
+        --pref-no-text: #e6d3db;
+        --pref-no-icon-bg: #c2a5b1;
+        --pref-no-icon-fg: #26181e;
       }
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
     }
 
     body {
       margin: 0;
-      padding: 28px 6%;
-      background-color: var(--bg);
-      color: var(--text-primary);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      padding: 28px 24px 56px 24px;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      font-family: "PokeTube Flex", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      border: 0;
+      max-width: 100%;
     }
 
     a {
-      color: var(--primary);
+      color: var(--md-sys-color-primary);
       text-decoration: underline;
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      transition: color 180ms var(--md-sys-motion-standard), background-color 180ms var(--md-sys-motion-standard);
     }
 
     a:hover {
-      color: var(--primary-hover);
+      color: var(--md-sys-color-primary-hover);
     }
 
-    hr {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 28px 0;
+    a:focus-visible,
+    button:focus-visible,
+    .cp:focus-visible {
+      outline: 2px solid var(--md-sys-color-primary);
+      outline-offset: 3px;
+      border-radius: 6px;
     }
 
-    header {
-      position: relative;
+    .app-layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 212px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .nav-rail {
+      position: sticky;
+      top: 24px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-extra-large);
+      padding: 16px 12px;
+      z-index: 40;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      border-radius: var(--md-sys-shape-medium);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      font-stretch: 110%;
+      line-height: 1.2;
+      transition: background-color 160ms var(--md-sys-motion-standard), color 160ms var(--md-sys-motion-standard);
+    }
+
+    .nav-link i {
+      width: 18px;
       text-align: center;
-      margin-bottom: 24px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+      font-size: 0.98rem;
+      color: var(--md-sys-color-primary);
+      flex-shrink: 0;
+      transition: color 160ms var(--md-sys-motion-standard);
+    }
+
+    .nav-link:hover {
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-link.active {
+      background-color: #ffbacc;
+      color: #3d061b;
+      font-weight: 750;
+    }
+
+    .nav-link.active i {
+      color: #3d061b;
+    }
+
+    .content-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .anchor-target {
+      scroll-margin-top: 24px;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      background-color: #ffbacc;
+      color: #2d111c;
+      border-radius: var(--md-sys-shape-extra-large);
+      padding: 36px 40px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hero {
+        background-color: var(--md-sys-color-surface-container-highest);
+        color: var(--md-sys-color-on-surface);
+      }
+    }
+
+    .avatar {
+      width: 216px;
+      height: 216px;
+      border-radius: var(--md-sys-shape-extra-large);
+      display: block;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      padding-right: 104px;
+      min-width: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-weight: 850;
+      font-stretch: 130%;
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: inherit;
+    }
+
+    .title-link,
+    .title-link:visited,
+    .title-link:hover,
+    .title-link:active {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .projects-jump {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border-radius: var(--md-sys-shape-medium);
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-stretch: 112%;
+      letter-spacing: 0.01em;
+    }
+
+    .projects-jump:hover {
+      background-color: var(--md-sys-color-primary-hover);
+      color: var(--md-sys-color-on-primary);
     }
 
     .blub-link {
       position: absolute;
-      right: 0;
-      bottom: 0;
+      right: 22px;
+      bottom: 18px;
       display: inline-block;
       line-height: 0;
-      z-index: 2;
+      text-decoration: none;
     }
 
     .blub-img {
-      width: max(128px, 10vw);
-      height: max(128px, 10vw);
+      width: 88px;
+      height: 88px;
       image-rendering: pixelated;
       display: block;
     }
 
-    .avatar {
-      width: 400px;
-      height: 400px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      display: block;
-      margin: 0 auto 16px auto;
-      object-fit: cover;
-      background-color: var(--surface);
+    .section-title {
+      font-size: clamp(1.42rem, 2.2vw, 1.7rem);
+      font-weight: 800;
+      font-stretch: 125%;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      margin: 0 0 22px 0;
+      color: var(--md-sys-color-on-surface);
     }
 
-    h1 {
-      font-size: 1.85rem;
-      font-weight: 500;
-      margin: 0 0 8px 0;
-      letter-spacing: -0.25px;
+    .bio-sheet {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--md-sys-shape-extra-large);
+      padding: 36px 40px;
     }
 
-    .header-meta {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
-    .header-links {
-      margin: 20px auto 0 auto;
-      padding: 14px 24px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: inline-block;
-      background-color: var(--surface);
-      line-height: 1.8;
-    }
-
-    .pt {
-      font-size: 1.25rem;
-      font-weight: 500;
-      margin: 28px 0 14px 0;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--border);
+    .bio-inner {
+      max-width: 72ch;
       display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-primary);
+      flex-direction: column;
+      gap: 16px;
     }
 
-    /* Centered Bio Section */
-    .bio-section {
+    .bio-inner p {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.74;
+      color: var(--md-sys-color-on-surface);
+      overflow-wrap: anywhere;
+    }
+
+    .bio-inner strong,
+    .bio-inner b {
+      font-weight: 650;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .projects-sheet {
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: var(--md-sys-shape-extra-large);
+      padding: 38px 36px;
       text-align: center;
     }
 
-    .bio-section .pt {
-      justify-content: center;
+    .projects-list {
+      max-width: 340px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
     }
 
-    .bio-section p {
-      margin: 0 auto 12px auto;
-      max-width: 90ch;
+    .project-item {
+      width: 100%;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--md-sys-shape-large-increased);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      transition: background-color 180ms var(--md-sys-motion-standard);
     }
 
-    .stk.id-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 16px;
+    .project-item:hover {
+      background-color: #ffbacc;
+    }
+
+    .project-item:hover .project-name {
+      color: #3d061b;
+    }
+
+    .project-logo-link {
+      display: block;
+      line-height: 0;
+      text-decoration: none;
+    }
+
+    .project-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: var(--md-sys-shape-large-increased);
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-name {
+      font-size: 1.18rem;
+      font-weight: 750;
+      font-stretch: 118%;
+      color: var(--md-sys-color-on-surface);
+      text-decoration: none;
+    }
+
+    .song-sheet {
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-extra-large);
+      padding: 36px 40px;
+      text-align: center;
+    }
+
+    .embed-frame {
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      border-radius: var(--md-sys-shape-large-increased);
+      overflow: hidden;
+      background-color: var(--md-sys-color-surface-container-high);
+    }
+
+    .embed-frame iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+
+    .identity-sheet {
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-extra-large);
+      padding: 36px 40px;
     }
 
     .id-top {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
-    .id-top .st {
-      font-weight: 500;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .id-top .section-title {
+      margin-bottom: 0;
     }
 
     .id-warn {
-      padding: 10px 14px;
-      background-color: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-text);
-      border-radius: 4px;
-      font-size: 0.9rem;
+      padding: 16px 20px;
+      background-color: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+      border-radius: var(--md-sys-shape-large);
+      font-size: 0.96rem;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      line-height: 1.5;
+    }
+
+    .id-warn i {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .id-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: var(--md-sys-shape-large);
+      padding: 16px 20px;
+      margin-bottom: 18px;
     }
 
     .id-flags {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      padding: 10px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
+      gap: 10px;
     }
 
     .id-flags img {
-      height: 26px;
+      height: 30px;
       width: auto;
-      border-radius: 2px;
-      border: 1px solid var(--border);
+      border-radius: 6px;
       display: block;
-    }
-
-    .id-cat-title {
-      font-size: 1rem;
-      font-weight: 500;
-      margin: 20px 0 10px 0;
-      color: var(--text-primary);
-    }
-    
-    .id-cat-title:first-child {
-      margin-top: 0;
-    }
-
-    .prf {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 8px;
-    }
-
-    .pr {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 0.9rem;
-    }
-
-    .cp {
-      cursor: pointer;
-      border-bottom: 1px dashed var(--text-secondary);
-    }
-
-    .cp:hover {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-
-    .dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.65rem;
-      color: #ffffff;
-      flex-shrink: 0;
-    }
-
-    .dot.lv {
-      background-color: var(--lv-color);
-    }
-
-    .dot.ok {
-      background-color: var(--ok-color);
-    }
-
-    .dot.jk {
-      background-color: var(--jk-color);
-      color: #202124;
-    }
-
-    .dot.no {
-      background-color: var(--no-color);
     }
 
     .id-leg {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--text-secondary);
+      gap: 14px 18px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
     }
 
-    .id-leg > span {
+    .leg-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .pgd {
-      margin-top: 8px;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
+    .id-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: var(--md-sys-shape-large);
+      padding: 8px;
+      margin-bottom: 18px;
     }
 
-    /* Plain Social Links */
-    .plain-links {
+    .id-tab {
+      appearance: none;
+      border: 0;
+      margin: 0;
+      padding: 10px 16px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.91rem;
+      font-weight: 600;
+      font-stretch: 110%;
+      cursor: pointer;
+      flex: 1 1 auto;
       text-align: center;
-      line-height: 2;
-      font-size: 1.05rem;
+      transition: background-color 160ms var(--md-sys-motion-standard), color 160ms var(--md-sys-motion-standard);
     }
 
-    .plain-links a {
-      margin: 0 4px;
+    .id-tab:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+    }
+
+    .id-tab.active {
+      background-color: #ffbacc;
+      color: #3d061b;
+      font-weight: 750;
+    }
+
+    .id-bd {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .id-group {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--md-sys-shape-large-increased);
+      padding: 24px 26px;
+    }
+
+    .id-group[hidden] {
+      display: none;
+    }
+
+    .id-cat-title {
+      font-size: 1.12rem;
+      font-weight: 750;
+      font-stretch: 120%;
+      margin: 0 0 16px 0;
+      color: var(--md-sys-color-on-surface);
+      letter-spacing: 0.005em;
+    }
+
+    .prf {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .pr {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--md-sys-shape-medium);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      transition: background-color 160ms var(--md-sys-motion-standard);
+    }
+
+    .pr-wide {
+      grid-column: span 2;
+    }
+
+    .pr-lv {
+      background-color: var(--pref-lv-bg);
+      color: var(--pref-lv-text);
+    }
+
+    .pr-lv:hover {
+      background-color: var(--pref-lv-hover);
+    }
+
+    .pr-ok {
+      background-color: var(--pref-ok-bg);
+      color: var(--pref-ok-text);
+    }
+
+    .pr-ok:hover {
+      background-color: var(--pref-ok-hover);
+    }
+
+    .pr-jk {
+      background-color: var(--pref-jk-bg);
+      color: var(--pref-jk-text);
+    }
+
+    .pr-jk:hover {
+      background-color: var(--pref-jk-hover);
+    }
+
+    .pr-no {
+      background-color: var(--pref-no-bg);
+      color: var(--pref-no-text);
+    }
+
+    .pr-no:hover {
+      background-color: var(--pref-no-hover);
+    }
+
+    .pr-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .cp {
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
       font-weight: 500;
     }
 
-    footer {
-      margin-top: 36px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      display: flex;
-      flex-wrap: wrap;
+    .cp:hover {
+      text-decoration-style: solid;
+    }
+
+    .name-note {
+      font-size: 0.8rem;
+      color: var(--md-sys-color-primary);
+      font-weight: 600;
+    }
+
+    .pr-link {
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .pr-link:hover {
+      color: inherit;
+    }
+
+    .dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      gap: 8px;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .dot.lv {
+      background-color: var(--pref-lv-icon-bg);
+      color: var(--pref-lv-icon-fg);
+    }
+
+    .dot.ok {
+      background-color: var(--pref-ok-icon-bg);
+      color: var(--pref-ok-icon-fg);
+    }
+
+    .dot.jk {
+      background-color: var(--pref-jk-icon-bg);
+      color: var(--pref-jk-icon-fg);
+    }
+
+    .dot.no {
+      background-color: var(--pref-no-icon-bg);
+      color: var(--pref-no-icon-fg);
+    }
+
+    .leg-item .dot {
+      width: 20px;
+      height: 20px;
+      font-size: 0.62rem;
+    }
+
+    .id-note {
+      margin: 18px 0 0 0;
+      padding: 14px 18px;
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: var(--md-sys-shape-medium);
+      font-size: 0.86rem;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .pgd {
+      margin-top: 0;
+      font-size: 0.86rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .pgd b:empty,
+    .pgd p:empty {
+      display: none;
+    }
+
+    .pgd p:not(:empty) {
+      margin: 8px 0 0 0;
+    }
+
+    .socials-sheet {
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: var(--md-sys-shape-extra-large);
+      padding: 36px 40px;
+    }
+
+    .socials-sheet .section-title {
+      text-align: center;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 18px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      border-radius: var(--md-sys-shape-medium);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      font-stretch: 108%;
+    }
+
+    .social-link i {
+      font-size: 1.12rem;
+      color: var(--md-sys-color-primary);
+      flex-shrink: 0;
+      transition: color 180ms var(--md-sys-motion-standard);
+    }
+
+    .social-svg {
+      width: 18px;
+      height: 18px;
+      color: var(--md-sys-color-primary);
+      flex-shrink: 0;
+      display: block;
+      transition: color 180ms var(--md-sys-motion-standard);
+    }
+
+    .social-link:hover {
+      background-color: #ffbacc;
+      color: #3d061b;
+    }
+
+    .social-link:hover i,
+    .social-link:hover .social-svg {
+      color: #3d061b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 24px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-large);
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
     }
 
     #snackbar {
       visibility: hidden;
-      min-width: 220px;
-      background-color: #323232;
-      color: #ffffff;
+      opacity: 0;
+      min-width: 240px;
+      max-width: calc(100vw - 32px);
+      background-color: var(--md-sys-color-inverse-surface);
+      color: var(--md-sys-color-inverse-on-surface);
       text-align: center;
-      border-radius: 4px;
-      padding: 10px 16px;
+      border-radius: var(--md-sys-shape-small);
+      padding: 12px 20px;
       position: fixed;
       z-index: 100;
       bottom: 24px;
       left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.88rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      transform: translate(-50%, 10px);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: opacity 180ms var(--md-sys-motion-standard), transform 180ms var(--md-sys-motion-standard), visibility 180ms var(--md-sys-motion-standard);
     }
 
     #snackbar.show {
       visibility: visible;
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
 
-    @media (max-width: 600px) {
-      body {
-        padding: 18px 4%;
+    @media (max-width: 1080px) {
+      .app-layout {
+        grid-template-columns: 188px minmax(0, 1fr);
+        gap: 20px;
       }
-      h1 {
-        font-size: 1.5rem;
+
+      .hero {
+        padding: 32px;
+        gap: 28px;
       }
+
       .avatar {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1 / 1;
+        width: 190px;
+        height: 190px;
       }
-      iframe {
-        max-width: 100%;
+
+      .hero-content {
+        padding-right: 88px;
+      }
+
+      .blub-img {
+        width: 76px;
+        height: 76px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .nav-rail {
+        top: 10px;
+        padding: 8px;
+        border-radius: var(--md-sys-shape-large);
+        background-color: var(--md-sys-color-surface-container);
+      }
+
+      .nav-list {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .nav-link {
+        justify-content: center;
+        padding: 10px 8px;
+        gap: 8px;
+        font-size: 0.88rem;
+      }
+
+      .anchor-target {
+        scroll-margin-top: 84px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 14px 14px 40px 14px;
+      }
+
+      .content-column {
+        gap: 18px;
+      }
+
+      .nav-link {
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 4px;
+        font-size: 0.72rem;
+        font-stretch: 96%;
+      }
+
+      .nav-link i {
+        font-size: 0.96rem;
+      }
+
+      .anchor-target {
+        scroll-margin-top: 88px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 22px 92px 22px;
+        gap: 22px;
+      }
+
+      .hero-content {
+        align-items: center;
+        padding-right: 0;
+      }
+
+      h1 {
+        font-stretch: 118%;
+      }
+
+      .avatar {
+        width: 204px;
+        height: 204px;
+      }
+
+      .blub-link {
+        right: 20px;
+        bottom: 16px;
+      }
+
+      .blub-img {
+        width: 68px;
+        height: 68px;
+      }
+
+      .bio-sheet,
+      .projects-sheet,
+      .song-sheet,
+      .identity-sheet,
+      .socials-sheet {
+        padding: 24px 20px;
+      }
+
+      .id-group {
+        padding: 18px 16px;
+      }
+
+      .id-tab {
+        padding: 9px 12px;
+        font-size: 0.88rem;
+      }
+
+      .prf {
+        grid-template-columns: 1fr;
+      }
+
+      .pr-wide {
+        grid-column: span 1;
+      }
+
+      .social-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-stretch: 110%;
+      }
+
+      .nav-link {
+        font-size: 0.67rem;
+        font-stretch: 90%;
+        padding: 7px 2px;
+      }
+
+      .social-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
+  <div class="app-layout">
+    <nav class="nav-rail" aria-label="Page navigation">
+      <ul class="nav-list">
+        <li><a href="#top" class="nav-link active" data-section="top" aria-current="location"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+        <li><a href="#about" class="nav-link" data-section="about"><i class="fas fa-user" aria-hidden="true"></i><span>About</span></a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Projects</span></a></li>
+        <li><a href="#music" class="nav-link" data-section="music"><i class="fas fa-music" aria-hidden="true"></i><span>Music</span></a></li>
+        <li><a href="#identity" class="nav-link" data-section="identity"><i class="fas fa-id-card" aria-hidden="true"></i><span>Identity</span></a></li>
+        <li><a href="#socials" class="nav-link" data-section="socials"><i class="fas fa-address-book" aria-hidden="true"></i><span>Socials</span></a></li>
+      </ul>
+    </nav>
 
-  <header>
-    <img 
-      src="https://codeberg.org/ashleyirispuppy.png" 
-      alt="Jane Iris Wellspring Avatar" 
-      class="avatar"
-      onerror="this.src='https://github.com/ashleyirispuppy143.png'"
-    >
-    <h1>Jane Iris Wellsprings personal website!</h1>
+    <div class="content-column">
+      <header class="hero anchor-target" id="top">
+        <img
+          src="https://codeberg.org/ashleyirispuppy.png"
+          alt="Jane Iris Wellspring Avatar"
+          class="avatar"
+          onerror="this.src='https://github.com/ashleyirispuppy143.png'"
+        >
 
-    <div class="header-links">
-      <a href="https://poketube.fun">Poke</a> - 
-      <a href="https://github.com/discord-unspy/discord-unspy">Discord Unspy</a> - 
-      <a href="https://codeberg.org/ashleyirispuppy/transdows11">transdows11</a> 
+        <div class="hero-content">
+          <h1>Jane Iris <a href="https://minecraft.wiki/w/Dungeons_II:The_Sift" class="title-link">Wellspring</a>s personal website!</h1>
+          <a href="#projects" class="projects-jump">see my projects</a>
+        </div>
+
+        <a href="https://blub.wiki" class="blub-link" aria-label="blub.wiki">
+          <img
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAJ1BMVEUAAACi0PJ5wfNmt+5i0PNw3/CO5vS38fp3cL1iVp6Ry/Oy1/LF3vL7XxzmAAAAAXRSTlMAQObYZgAAAFdJREFUeNqNz0EOwCAIBMCCgCL8/701pauXHjqHJdkEEq5/MqMColEFUJMKINaKVwY9InFiclt4xt6ogukUBYW68+KOq6YiY4iooTDTxewUe5beMb8evQH8CwHze/q2WAAAAABJRU5ErkJggg=="
+            alt="blub.wiki"
+            class="blub-img"
+          >
+        </a>
+      </header>
+
+      <main class="content-column">
+        <section class="bio-sheet anchor-target" id="about" aria-labelledby="about-heading">
+          <h2 class="section-title" id="about-heading">About</h2>
+          <div class="bio-inner">
+            <p>
+              Haiiii!! i am jane! (my previous names are <strong>Ashley</strong> and <strong>Ashia</strong>).
+              I am 19 years old, born in Turkey, and currently a 2nd-year (grade 2) student studying <strong>Machine Learning</strong>.
+              I am also a <strong>professional pianist</strong>.
+            </p>
+            <p>
+              I know a lot about space and love to talk about it! I am fascinated by astronomy, the universe, and everything in between. Due to my studies, I also know how to use Large Language Models (LLMs) and how to train them. I dont Like or support "Vibecoding" or "Ai generated" artworks. You Probably are wondering "well how do you do commits this fast???" i have multiple versions of the thing im gonna commit before i commit them, first i try them on my own device, then put them it on my server. the server most of the time doesnt handle it nicely so i have to swap it out. you can see my commits from 2021 or so and you can clearly see that is how i <b>always</b> commit. regarding commit names, i dont know how to name commits nicely, i always thought it was not that important so shrugshrug. i dont pay or host any agent/llm or i dont have any LLM subscriptions. i do have google one, but i barely use gemini. it's mostly me using gdrive :&gt;
+            </p>
+            <p>
+              I founded the <strong><a href="https://initiative.poketube.fun/">Poke Project</a></strong> (<a href="https://poketube.fun">poketube.fun</a>), work as an <strong><a href="https://minecraft.wiki/w/User:Ashleyirispuppy">Editor</a> at the Minecraft Wiki</strong>, and spend much of my time as a <strong>Minecraft Researcher</strong>.
+            </p>
+            <p>
+              I am an expert at <strong>InnerTube</strong> and <strong>OuterTube</strong>, I am a huge <strong>YouTube nerd</strong>, and I have been doing YouTube development since 2021. I also have a <strong>web design certificate</strong> :&gt;
+            </p>
+            <p>
+              I used to be a member of the Free Software Foundation and nowadays I don't work with GNU, but I still support the GNU project. <a href="https://github.com/orgs/iv-org/people">i am a member of the invidious project</a> I also founded the <strong>transdows11</strong> project (<a href="https://codeberg.org/ashleyirispuppy/transdows11">https://codeberg.org/ashleyirispuppy/transdows11</a>), which is Windows userland, and I started doing modifications for the Windows 11 and NT kernels.
+            </p>
+          </div>
+        </section>
+
+        <section class="projects-sheet anchor-target" id="projects" aria-labelledby="projects-heading">
+          <h2 class="section-title" id="projects-heading">Projects</h2>
+          <div class="projects-list">
+            <div class="project-item">
+              <a href="https://poketube.fun" class="project-logo-link">
+                <img
+                  src="https://codeberg.org/avatars/7ef9e4331d394516b67702995fc9d97ddcfdd06994ef15f0413422ec174fd486"
+                  alt="Poke"
+                  class="project-logo"
+                >
+              </a>
+              <a href="https://poketube.fun" class="project-name">Poke</a>
+            </div>
+
+            <div class="project-item">
+              <a href="https://invidious.io" class="project-logo-link">
+                <img
+                  src="https://avatars.githubusercontent.com/u/68407447"
+                  alt="invidious"
+                  class="project-logo"
+                >
+              </a>
+              <a href="https://invidious.io" class="project-name">invidious</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="song-sheet anchor-target" id="music" aria-labelledby="song-heading">
+          <h2 class="section-title" id="song-heading">Song of the Decade!</h2>
+          <div class="embed-frame">
+            <iframe
+              src="https://poketube.fun/embed/5Ozjel72yjQ"
+              title="Song of the Decade!"
+              frameborder="0"
+              forcequality=""
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </section>
+
+        <section class="identity-sheet anchor-target pg p2" id="identity" aria-labelledby="identity-heading">
+          <div class="id-top">
+            <h2 class="section-title" id="identity-heading"><span data-t="identity_title">Identity &amp; Pronouns</span></h2>
+            <div class="id-warn">
+              <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+              <span data-t="pronoun_warning">I am NOT okay with any pronouns other than <b>it/its</b> and <b>she/her</b> (sometimes)!</span>
+            </div>
+          </div>
+
+          <div class="id-meta-bar">
+            <div class="id-flags">
+              <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/4adef43cc917de6a1f83090da7a05c487956ef64db8874ad9165da229e26c838.webp" title="Trans Woman" alt="Trans Woman">
+              <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.page/images/01K8NGDNEAZ098XA6VAAZVJFNH-flag.png" title="Pupgender" alt="Pupgender">
+              <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/e79707217acfc3375b686778e6286cd5ece46d305099002dec612fd8fac422a9.webp" title="Catgender" alt="Catgender">
+              <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/6d11976322caee2ebcf8de4723bfcebe11c7fc22d30029a33d3c6c6f7ae7c2b2.webp" title="Finsexual" alt="Finsexual">
+              <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/cd85b11fc0f109f2a58617dfef007cfffacc142f7b9aef6a92943948559d66ce.webp" title="Polyamorous" alt="Polyamorous">
+              <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/55ae1acda583e9cb08681aed5e4787ac243ade8d0347580c7819ae2479596101.webp" title="Voidpunk" alt="Voidpunk">
+              <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/899eed7c4fa47a19ea77e5bdcda38b96ff113182c41ee652aa07f710e68308fb.webp" title="Robotkin" alt="Robotkin" style="width: 42px;">
+            </div>
+
+            <div class="id-leg">
+              <span class="leg-item"><span class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></span><span data-t="legend_fav">Favourite</span></span>
+              <span class="leg-item"><span class="dot ok"><i class="fas fa-thumbs-up" aria-hidden="true"></i></span><span data-t="legend_ok">Okay</span></span>
+              <span class="leg-item"><span class="dot jk"><i class="fas fa-face-smile" aria-hidden="true"></i></span><span data-t="legend_joke">Jokingly</span></span>
+              <span class="leg-item"><span class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></span><span data-t="legend_avoid">Avoid</span></span>
+            </div>
+          </div>
+
+          <div class="id-tabs" role="tablist" aria-label="Identity categories">
+            <button type="button" class="id-tab active" role="tab" id="tab-names" aria-selected="true" aria-controls="panel-names" data-tab="names" tabindex="0">Names</button>
+            <button type="button" class="id-tab" role="tab" id="tab-pronouns" aria-selected="false" aria-controls="panel-pronouns" data-tab="pronouns" tabindex="-1">Pronouns</button>
+            <button type="button" class="id-tab" role="tab" id="tab-honorifics" aria-selected="false" aria-controls="panel-honorifics" data-tab="honorifics" tabindex="-1">Honorifics</button>
+            <button type="button" class="id-tab" role="tab" id="tab-descriptions" aria-selected="false" aria-controls="panel-descriptions" data-tab="descriptions" tabindex="-1">Descriptions</button>
+            <button type="button" class="id-tab" role="tab" id="tab-compliments" aria-selected="false" aria-controls="panel-compliments" data-tab="compliments" tabindex="-1">Compliments</button>
+            <button type="button" class="id-tab" role="tab" id="tab-relationship" aria-selected="false" aria-controls="panel-relationship" data-tab="relationship" tabindex="-1">Relationship</button>
+            <button type="button" class="id-tab" role="tab" id="tab-all" aria-selected="false" aria-controls="id-panels" data-tab="all" tabindex="-1">All</button>
+          </div>
+
+          <div class="id-bd" id="id-panels">
+            <div class="id-group" role="tabpanel" id="panel-names" aria-labelledby="tab-names" data-panel="names">
+              <h3 class="id-cat-title">Names</h3>
+              <div class="prf">
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Jane Iris Wellspring</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Jane</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Clover</span></div>
+                <div class="pr pr-lv pr-wide"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><div class="pr-text"><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Güneş Şevval Arjinya Melisoy</span><small class="name-note">[irl, Melisoy is surname!]</small></div></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Ashia</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Ashley</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Ashley Íris</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Leyley</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Asha</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Íris</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Ashy</span></div>
+                <div class="pr pr-ok"><div class="dot ok"><i class="fas fa-thumbs-up" aria-hidden="true"></i></div><span class="cp" tabindex="0" role="button" onclick="cpy(this.innerText)">Mizuki</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>Ash</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>Dedname</span></div>
+              </div>
+            </div>
+
+            <div class="id-group" role="tabpanel" id="panel-pronouns" aria-labelledby="tab-pronouns" data-panel="pronouns">
+              <h3 class="id-cat-title">Pronouns</h3>
+              <div class="prf">
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>it/its</span></div>
+                <div class="pr pr-ok"><div class="dot ok"><i class="fas fa-thumbs-up" aria-hidden="true"></i></div><span>she/her</span></div>
+                <div class="pr pr-ok"><div class="dot ok"><i class="fas fa-thumbs-up" aria-hidden="true"></i></div><a href="https://stallman.org/articles/genderless-pronouns.html" class="pr-link">per/pers</a></div>
+                <div class="pr pr-ok"><div class="dot ok"><i class="fas fa-thumbs-up" aria-hidden="true"></i></div><span>they/them</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>he/him</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>xi/xim</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span data-t="pronoun_other">literally anything else</span></div>
+              </div>
+            </div>
+
+            <div class="id-group" role="tabpanel" id="panel-honorifics" aria-labelledby="tab-honorifics" data-panel="honorifics">
+              <h3 class="id-cat-title">Honorifics</h3>
+              <div class="prf">
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span data-t="no_honorific">[no honorific]</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>ms.</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>ma'am</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>mr</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>sir</span></div>
+              </div>
+            </div>
+
+            <div class="id-group" role="tabpanel" id="panel-descriptions" aria-labelledby="tab-descriptions" data-panel="descriptions">
+              <h3 class="id-cat-title">Descriptions</h3>
+              <div class="prf">
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>women</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>puppy/dog</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>cat/kitty*</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>girl</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>Bandito</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>sis</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>robot</span></div>
+                <div class="pr pr-ok"><div class="dot ok"><i class="fas fa-thumbs-up" aria-hidden="true"></i></div><span>person</span></div>
+                <div class="pr pr-jk"><div class="dot jk"><i class="fas fa-face-smile" aria-hidden="true"></i></div><span>man</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>citizen of dema</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>dude</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>bro</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>human</span></div>
+              </div>
+            </div>
+
+            <div class="id-group" role="tabpanel" id="panel-compliments" aria-labelledby="tab-compliments" data-panel="compliments">
+              <h3 class="id-cat-title">Compliments</h3>
+              <div class="prf">
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>cute (i wish i was)</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>sexy (i wish i was)</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>hotie (i wish i was)</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>beautiful (i wish i was)</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>handsome</span></div>
+              </div>
+            </div>
+
+            <div class="id-group" role="tabpanel" id="panel-relationship" aria-labelledby="tab-relationship" data-panel="relationship">
+              <h3 class="id-cat-title">Relationship</h3>
+              <div class="prf">
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>Wifey</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>darling</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>doll</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>girlfriend</span></div>
+                <div class="pr pr-lv"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span>pet</span></div>
+                <div class="pr pr-lv pr-wide"><div class="dot lv"><i class="fas fa-heart" aria-hidden="true"></i></div><span data-t="other_fem">other fem terms lol am too lazy sorry</span></div>
+                <div class="pr pr-no"><div class="dot no"><i class="fas fa-thumbs-down" aria-hidden="true"></i></div><span>boyfriend</span></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="id-note" data-t="legend_note">*: im okay with puppy or dog more tho then cat/kitty, u can still call me those! im a dogcat! (Click any underlined name to copy it).</p>
+          <div class="pgd" id="pG"><b data-t="guide_title"></b><p id="gT"></p></div>
+        </section>
+
+        <section class="socials-sheet anchor-target" id="socials" aria-labelledby="socials-heading">
+          <h2 class="section-title" id="socials-heading"><span data-t="socials_title">Contact &amp; Socials</span></h2>
+          <nav class="social-grid" aria-label="Contact and Socials">
+            <a href="mailto:ashley@ggtylerr.dev" class="social-link"><i class="fas fa-envelope" aria-hidden="true"></i><span>Email</span></a>
+            <a href="https://social.poketube.fun/@ashley" class="social-link"><i class="fab fa-mastodon" aria-hidden="true"></i><span>Fediverse</span></a>
+            <a href="https://bsky.app/profile/ashley0143.bsky.social" class="social-link"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg><span>Bluesky</span></a>
+            <a href="https://discord.com/users/1456363852794040580" class="social-link"><i class="fab fa-discord" aria-hidden="true"></i><span>Discord</span></a>
+            <a href="https://codeberg.org/ashleyirispuppy" class="social-link"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.999.747A11.974 11.974 0 0 0 0 12.75c0 2.254.635 4.465 1.833 6.376L11.837 6.19c.072-.092.251-.092.323 0l4.178 5.402h-2.992l.065.239h3.113l.882 1.138h-3.674l.103.374h3.86l.777 1.003h-4.358l.135.483h4.593l.695.894h-5.038l.165.589h5.326l.609.785h-5.717l.182.65h6.038l.562.727h-6.397l.183.65h6.717A12 12 0 0 0 24 12.75A11.977 11.977 0 0 0 11.999.747m3.654 19.104l.182.65h5.326c.173-.204.353-.433.513-.65zm.385 1.377l.18.65h3.563c.233-.198.485-.428.712-.65zm.383 1.377l.182.648h1.203c.356-.204.685-.412 1.042-.648z"/></svg><span>Codeberg</span></a>
+            <a href="https://steamcommunity.com/id/ashleyirispup/" class="social-link"><i class="fab fa-steam" aria-hidden="true"></i><span>Steam</span></a>
+            <a href="https://reddit.com/user/ash_potter" class="social-link"><i class="fab fa-reddit-alien" aria-hidden="true"></i><span>Reddit</span></a>
+            <a href="https://www.albumoftheyear.org/user/ashley0143/" class="social-link"><i class="fas fa-compact-disc" aria-hidden="true"></i><span>AOTY</span></a>
+            <a href="matrix:@iamashley:mozilla.org" class="social-link"><svg class="social-svg" viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" d="M3 6H2V2h4v4H5V3L4 6L3 3m5-3v8H6V7h1V1H6V0M1 1v6h1v1H0V0h2v1"/></svg><span>Matrix</span></a>
+          </nav>
+        </section>
+      </main>
+
+      <footer>
+        <span>Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA 4.0</a></span>
+      </footer>
     </div>
+  </div>
 
-    <a href="https://blub.wiki" class="blub-link">
-      <img
-        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAJ1BMVEUAAACi0PJ5wfNmt+5i0PNw3/CO5vS38fp3cL1iVp6Ry/Oy1/LF3vL7XxzmAAAAAXRSTlMAQObYZgAAAFdJREFUeNqNz0EOwCAIBMCCgCL8/701pauXHjqHJdkEEq5/MqMColEFUJMKINaKVwY9InFiclt4xt6ogukUBYW68+KOq6YiY4iooTDTxewUe5beMb8evQH8CwHze/q2WAAAAABJRU5ErkJggg=="
-        alt="blub.wiki"
-        class="blub-img"
-      >
-    </a>
-  </header>
-
-  <section class="bio-section">
-    <p>
-      Haiiii!! i am jane! (my previous names are <strong>Ashley</strong> and <strong>Ashia</strong>). 
-      I am 19 years old, born in Turkey, and currently a 2nd-year (grade 2) student studying <strong>Machine Learning</strong>. 
-      I am also a <strong>professional pianist</strong>.
-    </p>
-    <p>
-      I know a lot about space and love to talk about it! I am fascinated by astronomy, the universe, and everything in between. Due to my studies, I also know how to use Large Language Models (LLMs) and how to train them. I dont Like or support "Vibecoding" or "Ai generated" artworks. You Probably are wondering "well how do you do commits this fast???" i have multiple versions of the thing im gonna commit before i commit them, first i try them on my own device, then put them it on my server. the server most of the time doesnt handle it nicely so i have to swap it out. you can see my commits from 2021 or so and you can clearly see that is how i <b>always</b> commit. regarding commit names, i dont know how to name commits nicely, i always thought it was not that important so shrugshrug. i dont pay or host any agent/llm or i dont have any LLM subscriptions. i do have google one, but i barely use gemini. it's mostly me using gdrive :> 
-    </p>
-    <p>
-      I founded the <strong>Poke Project</strong> (<a href="https://poketube.fun">poketube.fun</a>), work as an <strong><a href="https://minecraft.wiki/w/User:Ashleyirispuppy">Editor</a> at the Minecraft Wiki</strong>, and spend much of my time as a <strong>Minecraft Researcher</strong>.
-    </p>
-    <p>
-      I used to be a member of the Free Software Foundation and nowadays I don't work with GNU, but I still support the GNU project. <a href="https://github.com/orgs/iv-org/people">i am a member of the invidious project</a> I also founded the <strong>transdows11</strong> project (<a href="https://codeberg.org/ashleyirispuppy/transdows11">https://codeberg.org/ashleyirispuppy/transdows11</a>), which is Windows userland, and I started doing modifications for the Windows 11 and NT kernels.
-    </p>
-  </section>
-
-  <section style="text-align: center; margin-top: 36px; margin-bottom: 24px;">
-    <div class="pt" style="justify-content: center;"><span>Song of the Decade!</span></div>
- <iframe src="https://poketube.fun/embed/5Ozjel72yjQ" frameborder="0" style="border-radius: 16px; max-width: 100%;" forcequality="" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" height="410" width="690"></iframe>
-  </section>
-
-  <section class="pg p2">
-    <div class="stk id-card">
-      <div class="id-top">
-        <div class="st"><span data-t="identity_title">Identity &amp; Pronouns</span></div>
-        <div class="id-warn"><i class="fas fa-exclamation-circle"></i> <span data-t="pronoun_warning">I am NOT okay with any pronouns other than <b>it/its</b> and <b>she/her</b> (sometimes)!</span></div>
-      </div>
-      <div class="id-flags">
-        <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/4adef43cc917de6a1f83090da7a05c487956ef64db8874ad9165da229e26c838.webp" title="Trans Woman" alt="Trans Woman">
-        <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.page/images/01K8NGDNEAZ098XA6VAAZVJFNH-flag.png" title="Pupgender" alt="Pupgender">
-        <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/e79707217acfc3375b686778e6286cd5ece46d305099002dec612fd8fac422a9.webp" title="Catgender" alt="Catgender">
-        <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/6d11976322caee2ebcf8de4723bfcebe11c7fc22d30029a33d3c6c6f7ae7c2b2.webp" title="Finsexual" alt="Finsexual">
-        <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/cd85b11fc0f109f2a58617dfef007cfffacc142f7b9aef6a92943948559d66ce.webp" title="Polyamorous" alt="Polyamorous">
-        <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/55ae1acda583e9cb08681aed5e4787ac243ade8d0347580c7819ae2479596101.webp" title="Voidpunk" alt="Voidpunk">
-        <img src="https://image-proxy.poketube.fun/proxy?url=https://cdn.pronouns.cc/flags/899eed7c4fa47a19ea77e5bdcda38b96ff113182c41ee652aa07f710e68308fb.webp" title="Robotkin" alt="Robotkin" style="width: 36px;">
-      </div>
-      
-      <div class="id-bd">
-        <h3 class="id-cat-title">Names</h3>
-        <div class="prf">
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span class="cp" onclick="cpy(this.innerText)">Jane Iris Wellspring</span></div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span class="cp" onclick="cpy(this.innerText)">Jane</span></div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span class="cp" onclick="cpy(this.innerText)">Clover</span></div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span class="cp" onclick="cpy(this.innerText)">Güneş Şevval Arjinya Melisoy</span> <small style="color:var(--c3)">[irl, Melisoy is surname!]</small></div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span class="cp" onclick="cpy(this.innerText)">Ashia</span></div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span class="cp" onclick="cpy(this.innerText)">Ashley</span></div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span class="cp" onclick="cpy(this.innerText)">Ashley Íris</span></div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span class="cp" onclick="cpy(this.innerText)">Leyley</span></div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span class="cp" onclick="cpy(this.innerText)">Asha</span></div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span class="cp" onclick="cpy(this.innerText)">Íris</span></div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span class="cp" onclick="cpy(this.innerText)">Ashy</span></div>
-          <div class="pr"><div class="dot ok"><i class="fas fa-thumbs-up"></i></div><span class="cp" onclick="cpy(this.innerText)">Mizuki</span></div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>Ash</div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>Dedname</div>
-        </div>
-
-        <h3 class="id-cat-title">Pronouns</h3>
-        <div class="prf">
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>it/its</div>
-          <div class="pr"><div class="dot ok"><i class="fas fa-thumbs-up"></i></div>she/her</div>
-          <div class="pr"><div class="dot ok"><i class="fas fa-thumbs-up"></i></div><a href="https://stallman.org/articles/genderless-pronouns.html" style="color:inherit">per/pers</a></div>
-          <div class="pr"><div class="dot ok"><i class="fas fa-thumbs-up"></i></div>they/them</div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>he/him</div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>xi/xim</div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div><span data-t="pronoun_other">literally anything else</span></div>
-        </div>
-
-        <h3 class="id-cat-title">Honorifics</h3>
-        <div class="prf">
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span data-t="no_honorific">[no honorific]</span></div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>ms.</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>ma'am</div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>mr</div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>sir</div>
-        </div>
-
-        <h3 class="id-cat-title">Descriptions</h3>
-        <div class="prf">
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>women</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>puppy/dog</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>cat/kitty*</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>girl</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>Bandito</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>sis</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>robot</div>
-          <div class="pr"><div class="dot ok"><i class="fas fa-thumbs-up"></i></div>person</div>
-          <div class="pr"><div class="dot jk"><i class="fas fa-face-smile"></i></div>man</div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>citizen of dema</div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>dude</div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>bro</div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>human</div>
-        </div>
-
-        <h3 class="id-cat-title">Compliments</h3>
-        <div class="prf">
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>cute (i wish i was)</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>sexy (i wish i was)</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>hotie (i wish i was)</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>beautiful (i wish i was)</div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>handsome</div>
-        </div>
-
-        <h3 class="id-cat-title">Relationship</h3>
-        <div class="prf">
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>Wifey</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>darling</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>doll</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>girlfriend</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div>pet</div>
-          <div class="pr"><div class="dot lv"><i class="fas fa-heart"></i></div><span data-t="other_fem">other fem terms lol am too lazy sorry</span></div>
-          <div class="pr"><div class="dot no"><i class="fas fa-thumbs-down"></i></div>boyfriend</div>
-        </div>
-      </div>
-      
-      <div class="id-leg">
-        <span><div class="dot lv" style="width:14px;height:14px;font-size:.45rem"><i class="fas fa-heart"></i></div> <span data-t="legend_fav">Favourite</span></span>
-        <span><div class="dot ok" style="width:14px;height:14px;font-size:.45rem"><i class="fas fa-thumbs-up"></i></div> <span data-t="legend_ok">Okay</span></span>
-        <span><div class="dot jk" style="width:14px;height:14px;font-size:.45rem"><i class="fas fa-face-smile"></i></div> <span data-t="legend_joke">Jokingly</span></span>
-        <span><div class="dot no" style="width:14px;height:14px;font-size:.45rem"><i class="fas fa-thumbs-down"></i></div> <span data-t="legend_avoid">Avoid</span></span>
-        <span style="width:100%;text-align:left;font-size:.75rem;opacity:.75" data-t="legend_note">*: im okay with puppy or dog more tho then cat/kitty, u can still call me those! im a dogcat! (Click any underlined name to copy it).</span>
-      </div>
-      <div class="pgd" id="pG"><b data-t="guide_title"></b><p id="gT" style="margin-top:2px"></p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="pt" style="justify-content: center;"><span data-t="socials_title">Contact &amp; Socials</span></div>
-    <div class="plain-links">
-      <a href="mailto:ashley@ggtylerr.dev">Email</a> -
-      <a href="https://social.poketube.fun/@ashley">Fediverse</a> -
-      <a href="https://bsky.app/profile/ashley0143.bsky.social">Bluesky</a> -
-      <a href="https://discord.com/users/1456363852794040580">Discord</a> -
-      <a href="https://codeberg.org/ashleyirispuppy">Codeberg</a> -
-      <a href="https://steamcommunity.com/id/ashleyirispup/">Steam</a> -
-      <a href="https://reddit.com/user/ash_potter">Reddit</a> -
-      <a href="https://www.albumoftheyear.org/user/ashley0143/">AOTY</a> -
-      <a href="matrix:@iamashley:mozilla.org">Matrix</a>
-    </div>
-  </section>
-
-  <footer>
-    <span>Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA 4.0</a></span>
-  </footer>
-
-  <div id="snackbar">Copied to clipboard</div>
+  <div id="snackbar" role="status" aria-live="polite">Copied to clipboard</div>
 
   <script>
     var snackbarTimeout;
-    function cpy(text) {
+
+    function showSnackbar(text) {
+      var bar = document.getElementById('snackbar');
+      if (bar) {
+        bar.textContent = 'Copied "' + text + '" to clipboard';
+        bar.classList.add('show');
+        clearTimeout(snackbarTimeout);
+        snackbarTimeout = setTimeout(function() {
+          bar.classList.remove('show');
+        }, 2200);
+      }
+    }
+
+    function fallbackCopy(text) {
       var tempInput = document.createElement('textarea');
       tempInput.value = text;
       tempInput.style.position = 'fixed';
@@ -562,17 +1288,139 @@
       } catch (err) {
       }
       document.body.removeChild(tempInput);
-
-      var bar = document.getElementById('snackbar');
-      if (bar) {
-        bar.textContent = 'Copied "' + text + '" to clipboard';
-        bar.classList.add('show');
-        clearTimeout(snackbarTimeout);
-        snackbarTimeout = setTimeout(function() {
-          bar.classList.remove('show');
-        }, 2200);
-      }
     }
+
+    function cpy(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+      showSnackbar(text);
+    }
+
+    document.querySelectorAll('.cp').forEach(function(el) {
+      el.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          cpy(el.innerText);
+        }
+      });
+    });
+
+    var idTabs = Array.prototype.slice.call(document.querySelectorAll('.id-tab'));
+    var idPanels = Array.prototype.slice.call(document.querySelectorAll('.id-group'));
+
+    function selectIdTab(tabName) {
+      idTabs.forEach(function(tab) {
+        var isActive = tab.getAttribute('data-tab') === tabName;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        tab.setAttribute('tabindex', isActive ? '0' : '-1');
+      });
+
+      idPanels.forEach(function(panel) {
+        if (tabName === 'all') {
+          panel.hidden = false;
+        } else {
+          panel.hidden = panel.getAttribute('data-panel') !== tabName;
+        }
+      });
+    }
+
+    idTabs.forEach(function(tab, index) {
+      tab.addEventListener('click', function() {
+        selectIdTab(tab.getAttribute('data-tab'));
+      });
+
+      tab.addEventListener('keydown', function(event) {
+        var nextIndex = null;
+        if (event.key === 'ArrowRight') {
+          nextIndex = (index + 1) % idTabs.length;
+        } else if (event.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + idTabs.length) % idTabs.length;
+        } else if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = idTabs.length - 1;
+        }
+        if (nextIndex !== null) {
+          event.preventDefault();
+          idTabs[nextIndex].focus();
+          selectIdTab(idTabs[nextIndex].getAttribute('data-tab'));
+        }
+      });
+    });
+
+    selectIdTab('names');
+
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+    var navSections = ['top', 'about', 'projects', 'music', 'identity', 'socials'].map(function(id) {
+      return document.getElementById(id);
+    }).filter(Boolean);
+    var scrollTicking = false;
+
+    function setActiveNav(sectionId) {
+      navLinks.forEach(function(link) {
+        var isActive = link.getAttribute('data-section') === sectionId;
+        link.classList.toggle('active', isActive);
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function updateActiveNav() {
+      scrollTicking = false;
+      var scrollTop = window.scrollY || window.pageYOffset;
+      var docHeight = document.documentElement.scrollHeight;
+
+      if (scrollTop < 60) {
+        setActiveNav('top');
+        return;
+      }
+
+      if (window.innerHeight + scrollTop >= docHeight - 36) {
+        setActiveNav('socials');
+        return;
+      }
+
+      var threshold = window.innerWidth <= 960 ? 150 : 120;
+      var currentId = 'top';
+      for (var i = 0; i < navSections.length; i++) {
+        var rect = navSections[i].getBoundingClientRect();
+        if (rect.top <= threshold) {
+          currentId = navSections[i].id;
+        }
+      }
+      setActiveNav(currentId);
+    }
+
+    window.addEventListener('scroll', function() {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateActiveNav);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', function() {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateActiveNav);
+      }
+    }, { passive: true });
+
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        setActiveNav(link.getAttribute('data-section'));
+      });
+    });
+
+    updateActiveNav();
   </script>
 </body>
 </html>
